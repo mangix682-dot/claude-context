@@ -2,7 +2,10 @@
 
 # Milvus Standalone Embedded Deployment Script
 # Source: https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh
-# Modification: image version pinned to v2.4.10 (stable) instead of v3.0-beta (upstream default)
+# Modification: image version pinned to v2.5.16 (2.5 latest stable, supports BM25 sparse index)
+# Why v2.5.16: project SDK is @zilliz/milvus2-sdk-node@2.5.10 which uses FunctionType.BM25 +
+# SPARSE_INVERTED_INDEX (Milvus 2.5+ feature). v2.4.x will silently "createIndex success" but
+# fail at loadCollection with "no vector index on field: [sparse_vector]".
 #
 # Usage:
 #   bash standalone_embed.sh start    # 启动（首次会拉镜像）
@@ -57,7 +60,7 @@ EOF
         --health-start-period=90s \
         --health-timeout=20s \
         --health-retries=3 \
-        milvusdb/milvus:v2.4.10 \
+        milvusdb/milvus:v2.5.16 \
         milvus run standalone 1> /dev/null
 }
 
