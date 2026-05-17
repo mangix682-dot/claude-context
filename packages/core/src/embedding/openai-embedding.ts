@@ -37,7 +37,6 @@ export class OpenAIEmbedding extends Embedding {
             const response = await this.client.embeddings.create({
                 model: model,
                 input: processedText,
-                encoding_format: 'float',
             });
             return response.data[0].embedding.length;
         } catch (error) {
@@ -68,7 +67,6 @@ export class OpenAIEmbedding extends Embedding {
             const response = await this.client.embeddings.create({
                 model: model,
                 input: processedText,
-                encoding_format: 'float',
             });
 
             // Update dimension from actual response
@@ -99,7 +97,6 @@ export class OpenAIEmbedding extends Embedding {
             const response = await this.client.embeddings.create({
                 model: model,
                 input: processedTexts,
-                encoding_format: 'float',
             });
 
             this.dimension = response.data[0].embedding.length;
